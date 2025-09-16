@@ -1,0 +1,95 @@
+package lists;
+
+import java.util.Iterator;
+
+public class LinkedList<T> implements Iterable<T> {
+	
+		private Node<T> head;
+		private int size;
+		public LinkedList() {
+			head=null;
+			size=0;
+		}
+		public void addLastNode(T data) {
+			if (size==0) {
+				addFirst(data);
+			}
+			Node<T> newNode=new Node<T>(null,data);
+			Node<T> last=findLast();
+			last.setNext(newNode);
+			size++;
+		}
+		public void addFirst(T data) {
+			Node<T> newNode=new Node<T>(null,data);
+			if (head!=null){
+				newNode.setNext(head);
+			}
+			head=newNode;
+			size++;
+		}
+		private Node<T>findLast(){
+			Iterator<T> iter=iterator();
+			Node<T> back;
+			while (iter.hasNext()) {
+				back=(Node<T>) iter.next();
+			}
+			return back;
+		}
+		private Node<T> findLast1() {
+			Node<T> in=head;
+			while (in.getNext()!=null) {
+				in=in.getNext();
+			}
+			return in;
+		}
+		
+
+		public String toString() {
+			StringBuffer buffer =new StringBuffer();
+			for (T data : this) {
+				buffer.append(data);
+				buffer.append(" ");
+			}
+			return buffer.toString();
+		}
+		
+		@Override
+		public Iterator<T> iterator() {
+			
+			return new LinkeListIter<T>();
+		}
+		private class LinkeListIter<T> implements Iterator<T>{
+			private Node<T> inNode;
+			private int gone;
+			
+			public LinkeListIter() {
+				inNode = (Node<T>) head;
+				gone = 0;
+			}
+			@Override
+			public boolean hasNext() {
+				
+				return gone<size;  //can also check if next !=null 
+			}
+			@Override
+			public T next() {
+				
+				T back=inNode.getData();
+				inNode=inNode.getNext();
+				gone++;
+				return back;
+			}
+			
+		}
+			
+
+		public static void main(String[] args) {
+			LinkedList listy=new LinkedList();
+			listy.addFirst(4);
+			listy.addFirst(3);
+			System.out.println(listy);
+			listy.addLastNode(8);
+			System.out.println(listy);
+		}
+
+}
